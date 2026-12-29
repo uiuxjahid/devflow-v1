@@ -19,7 +19,7 @@ export default function ServiceRelated({ slug = 'web-design' }: { slug?: string 
     <Flow className="bg-[#FCFCFA]">
       <div className="border-t border-[#DEDEDA] px-[66px] pb-[140px] pt-[90px] max-md:px-[20px] max-md:pb-[72px] max-md:pt-[56px]">
         <Reveal>
-          <h2 className="text-[48px] font-medium leading-[54px] tracking-[-0.027em] max-md:text-[34px] max-md:leading-[38px]">Related services</h2>
+          <h2 className="text-[48px] font-medium leading-[54px] tracking-[-0.027em] max-md:text-[34px] max-md:leading-[38px]">Related <span className="text-[#8E8E8B]">services</span></h2>
         </Reveal>
         <div className="mt-[40px] grid grid-cols-4 gap-[20px] max-md:mt-[24px] max-md:grid-cols-1 max-md:gap-[10px]">
           {SERVICES.filter((service) => service.slug !== slug).map((service, i) => (

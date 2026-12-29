@@ -16,11 +16,11 @@ const WORKS: Record<string, Work> = {
 }
 type Content = { title: string; works: string[] }
 const SERVICES: Record<string, Content> = {
-  'web-design': { title: 'Websites we designed from scratch', works: ['earth-security', 'tableside'] },
-  'webflow-development': { title: 'Webflow builds that perform', works: ['actuways', 'e-klaz'] },
-  'figma-to-webflow': { title: 'Figma files, built in Webflow', works: ['realsatisfied', 'tableside'] },
-  'webflow-migration': { title: 'Sites we moved to Webflow', works: ['rosora', 'earth-security'] },
-  'seo-aeo': { title: 'Webflow sites built to be found', works: ['actuways', 'earth-security'] },
+  'web-design': { title: 'Websites we *designed from scratch*', works: ['earth-security', 'tableside'] },
+  'webflow-development': { title: 'Webflow builds *that perform*', works: ['actuways', 'e-klaz'] },
+  'figma-to-webflow': { title: 'Figma files, *built in Webflow*', works: ['realsatisfied', 'tableside'] },
+  'webflow-migration': { title: 'Sites we *moved to Webflow*', works: ['rosora', 'earth-security'] },
+  'seo-aeo': { title: 'Webflow sites *built to be found*', works: ['actuways', 'earth-security'] },
 }
 
 export default function ServiceWork({ slug = 'web-design' }: { slug?: string }) {
@@ -33,7 +33,7 @@ export default function ServiceWork({ slug = 'web-design' }: { slug?: string }) 
         </Reveal>
         <div className="mt-[24px] flex items-end justify-between max-md:mt-[18px] max-md:block">
           <Reveal delay={150}>
-            <h2 className="max-w-[1000px] text-balance text-[80px] font-medium leading-[84px] tracking-[-0.03em] max-md:text-[40px] max-md:leading-[43px]">{service.title}</h2>
+            <h2 className="max-w-[1000px] text-balance text-[80px] font-medium leading-[84px] tracking-[-0.03em] max-md:text-[40px] max-md:leading-[43px]"><Focus text={service.title} /></h2>
           </Reveal>
           <Reveal delay={250} className="max-md:mt-[22px]">
             <Button href="#projects" tone="outline">
@@ -381,6 +381,15 @@ function Curtain({ children, className = '', style, delay = 0 }: { children: Rea
         <span className="pointer-events-none absolute inset-0 bg-[#0A0A0A]" style={{ opacity: shown ? 0 : 0.92, transition: `opacity ${ease}` }} />
       </div>
     </div>
+  )
+}
+
+/** Heading text; the part between *stars* is the focus words, shown in grey. */
+function Focus({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('*').map((part, i) => (i % 2 ? <span key={i} className="text-[#8E8E8B]">{part}</span> : part))}
+    </>
   )
 }
 

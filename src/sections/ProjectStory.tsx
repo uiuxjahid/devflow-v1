@@ -19,47 +19,47 @@ type Story = {
 const STORIES: Record<string, Story> = {
   'earth-security': {
     name: 'Earth Security', ratios: [1.136, 0.833, 1.136, 0.828],
-    challenge: ['One home for a decade of research', 'For over a decade Earth Security has advised on systemic risk and sustainable investment. It needed a digital hub for that intelligence, and a place to show its blueprints for nature-based solutions.'],
-    work: 'Complex findings, made easy to read',
+    challenge: ['One home for *a decade of research*', 'For over a decade Earth Security has advised on systemic risk and sustainable investment. It needed a digital hub for that intelligence, and a place to show its blueprints for nature-based solutions.'],
+    work: 'Complex findings, *made easy to read*',
     steps: [['Research', 'We studied how global leaders read financial and environmental intelligence, then planned the pages around it.'], ['Design', 'Clear layouts, subtle 3D imagery and GSAP animation bring the data to life.'], ['Build', 'A custom multi-language set-up on a client-first structure that can grow with the team.']],
-    result: ['A research hub that also brings investors in', 'The new site works as a research library and as a call to action for investors. The structure is secure and scalable, so the team can keep adding to it.'],
+    result: ['A research hub that *also brings investors in*', 'The new site works as a research library and as a call to action for investors. The structure is secure and scalable, so the team can keep adding to it.'],
     quote: { text: 'Responsive, professional, and delivered a high-quality, easy-to-maintain website.', name: 'Simon Cottee', role: 'Director of Operations, Earth Security' },
   },
   rosora: {
     name: 'Rosora', ratios: [0.9375, 1.058, 1.023, 1.057],
-    challenge: ['Too many options, too little clarity', 'People looking for an assessment often face overwhelming information. Rosora needed adult and child pathways, coaching packages, Access to Work options and funding guidance kept apart, easy to scan and strictly accurate.'],
-    work: 'Structure first, then calm design',
+    challenge: ['Too many options, *too little clarity*', 'People looking for an assessment often face overwhelming information. Rosora needed adult and child pathways, coaching packages, Access to Work options and funding guidance kept apart, easy to scan and strictly accurate.'],
+    work: 'Structure first, *then calm design*',
     steps: [['Structure', 'Category tabs and session toggles separate assessments, coaching and workplace support.'], ['Design', 'A clean, high-readability interface with calm colours and simple navigation.'], ['Pricing', 'Interactive pricing compares single sessions, bundles and instalment plans, next to clear payment terms.']],
-    result: ['Visitors can see the next step', 'The site gives Rosora an organised foundation across assessments, coaching, employer support and Access to Work. Clear prices and payment terms take friction out of getting started.'],
+    result: ['Visitors can see *the next step*', 'The site gives Rosora an organised foundation across assessments, coaching, employer support and Access to Work. Clear prices and payment terms take friction out of getting started.'],
   },
   actuways: {
     name: 'Actuways', ratios: [1.136, 0.833, 1.136, 0.833],
-    challenge: ['Explaining AI to engineers', 'Actuways needed a site that matched its ambition and still felt human. It had to make the value clear, bring in leads and build authority in a global manufacturing market.'],
-    work: 'Research, a style guide, then a precise build',
+    challenge: ['Explaining *AI to engineers*', 'Actuways needed a site that matched its ambition and still felt human. It had to make the value clear, bring in leads and build authority in a global manufacturing market.'],
+    work: 'Research, a style guide, *then a precise build*',
     steps: [['Research', 'UX research into what machine engineers and manufacturers each need to see.'], ['Style guide', 'A client-first style guide agreed before development, so every page stays on brand.'], ['Build', '3D imagery, GSAP animation and a custom multi-language system on Webflow.']],
-    result: ['A platform ready for a global audience', 'The finished site presents Actuways as an innovator in its field, in more than one language. The structure is ready for new pages as the company grows.'],
+    result: ['A platform ready for *a global audience*', 'The finished site presents Actuways as an innovator in its field, in more than one language. The structure is ready for new pages as the company grows.'],
     quote: { text: 'Syed and his team created an amazing design, modern, innovative, minimalistic and conversion oriented.', name: 'Fionn Kientzler', role: 'Founder, Actuways', photo: './images/fionn.webp' },
   },
   tableside: {
     name: 'Tableside', ratios: [0.833, 1.136, 1.136, 0.833],
-    challenge: ['Full of video, still fast', 'Tableside call themselves hospitality people, building for hospitality venues. The site had to carry high-quality video and photography without slowing down, and feel as human as a good meal out.'],
-    work: 'Warm design on a solid build',
+    challenge: ['Full of video, *still fast*', 'Tableside call themselves hospitality people, building for hospitality venues. The site had to carry high-quality video and photography without slowing down, and feel as human as a good meal out.'],
+    work: 'Warm design *on a solid build*',
     steps: [['Design system', 'A Figma system that pairs warm tones with modern typography.'], ['Page structure', 'A results-first layout that leads venues from the work to an enquiry.'], ['Build', 'Dynamic CMS, SEO schema and custom motion design in Webflow.']],
-    result: ['The team runs it themselves', 'A modular build gives Tableside full control of its content, so changes don’t need a developer. Every page gives venues a clear way to get in touch.'],
+    result: ['The team *runs it themselves*', 'A modular build gives Tableside full control of its content, so changes don’t need a developer. Every page gives venues a clear way to get in touch.'],
   },
   'e-klaz': {
     name: 'E-Klaz', ratios: [0.9375, 1.058, 1.023, 1.057],
-    challenge: ['Every country has its own rules', 'Admissions, institutions and visa steps change from country to country. The site had to show each route clearly, without clutter or exaggerated claims, and guide students towards a conversation with the team.'],
-    work: 'A system that keeps dense information readable',
+    challenge: ['Every country has *its own rules*', 'Admissions, institutions and visa steps change from country to country. The site had to show each route clearly, without clutter or exaggerated claims, and guide students towards a conversation with the team.'],
+    work: 'A system that keeps *dense information readable*',
     steps: [['Visual system', 'Deep navy and coral, with Lexend and Urbanist, keep long pages easy to scan.'], ['Pages', 'Country pages, step-by-step breakdowns and FAQs, all built from shared components.'], ['Copy', 'Grounded, accurate wording that sets realistic expectations from the start.']],
-    result: ['Easy to use, easy to update', 'Students can see what to expect before they book a consultation. The E-Klaz team can update country details and institutions in the Webflow CMS as partnerships change.'],
+    result: ['Easy to use, *easy to update*', 'Students can see what to expect before they book a consultation. The E-Klaz team can update country details and institutions in the Webflow CMS as partnerships change.'],
   },
   realsatisfied: {
     name: 'RealSatisfied', ratios: [1.136, 0.833, 1.136, 0.833],
-    challenge: ['An intricate design, no shortcuts', 'The site had to look the same as the approved Figma file, including its custom sliders, and still be fast, organised and easy to manage.'],
-    work: 'Built to match, built to last',
+    challenge: ['An intricate design, *no shortcuts*', 'The site had to look the same as the approved Figma file, including its custom sliders, and still be fast, organised and easy to manage.'],
+    work: 'Built to match, *built to last*',
     steps: [['Structure', 'A clean, organised Webflow build on the client-first framework.'], ['Interactions', 'Custom sliders and JavaScript, written for the interactions in the design.'], ['Detail', 'Type, spacing and layout matched to the original Figma file.']],
-    result: ['The design, live', 'The finished site stays true to the original Figma design, with a structure the team can manage and extend.'],
+    result: ['The design, *live*', 'The finished site stays true to the original Figma design, with a structure the team can manage and extend.'],
   },
 }
 
@@ -328,15 +328,15 @@ function ScrollImage({ src, alt, className = '' }: { src: string; alt: string; c
   )
 }
 
-/** Words go from grey to full colour as the text moves up the screen. */
+/** Words fade in to full colour as the text moves up the screen. The part between *stars* ends in grey. */
 function LitText({ text }: { text: string }) {
   const [ref, y, vh] = useSectionScroll<HTMLSpanElement>()
-  const words = text.split(' ')
+  const words = text.split('*').flatMap((part, i) => part.trim().split(/\s+/).filter(Boolean).map((word) => ({ word, grey: i % 2 === 1 })))
   const p = prefersReducedMotion() ? 1 : clamp01((y + vh * 0.9) / (vh * 0.45))
   return (
     <span ref={ref} className="block">
-      {words.map((word, i) => (
-        <span key={i} className="transition-opacity duration-300" style={{ opacity: 0.28 + 0.72 * clamp01(p * (words.length + 3) - i) }}>
+      {words.map(({ word, grey }, i) => (
+        <span key={i} className={`transition-opacity duration-300 ${grey ? 'text-[#8E8E8B]' : ''}`} style={{ opacity: 0.28 + 0.72 * clamp01(p * (words.length + 3) - i) }}>
           {word}{' '}
         </span>
       ))}

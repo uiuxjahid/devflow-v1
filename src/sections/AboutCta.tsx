@@ -67,7 +67,7 @@ function Closing({ size, photo, gap }: { size: number; photo: number; gap: numbe
         <img src={PHOTO} alt="Syed Mahbub, founder of Devflow" className="h-full w-full object-cover" style={{ transform: `scale(${1.35 - 0.35 * t})` }} />
       </div>
       <h2 className="relative w-full self-end whitespace-nowrap font-medium tracking-[-0.036em]" style={{ fontSize: size, lineHeight: 1, paddingBottom: '0.12em' }}>
-        <span className="block text-left" style={{ paddingLeft: '0.35em', transform: `translateX(${(1 - t) * -45}%)`, opacity: t }}>
+        <span className="block text-left text-[#A9A9A5]" style={{ paddingLeft: '0.35em', transform: `translateX(${(1 - t) * -45}%)`, opacity: t }}>
           Book a call
         </span>
         <span className="block pr-[0.35em] text-right" style={{ marginTop: `${gap}em`, transform: `translateX(${(1 - t) * 45}%)`, opacity: t }}>

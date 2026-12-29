@@ -38,7 +38,7 @@ function Desktop() {
         <Tag dark>Selected work</Tag>
       </Reveal>
       <Reveal delay={200} style={at(434, 122, 1000)}>
-        <h2 className="text-[96px] font-medium leading-[100px] tracking-[-0.03em]">Recent Webflow projects</h2>
+        <h2 className="text-[96px] font-medium leading-[100px] tracking-[-0.03em]">Recent <span className="text-[#8E8E8B]">Webflow projects</span></h2>
       </Reveal>
       <Reveal delay={300} style={at(434, 248, 640)}>
         <p className="text-[20px] leading-[30px] tracking-[-0.01em] text-[#A3A3A3]">{INTRO}</p>
@@ -62,7 +62,7 @@ function Mobile() {
         <Tag dark>Selected work</Tag>
       </Reveal>
       <Reveal delay={150} className="mt-[18px]">
-        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]">Recent Webflow projects</h2>
+        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]">Recent <span className="text-[#8E8E8B]">Webflow projects</span></h2>
       </Reveal>
       <Reveal delay={250} className="mt-[14px]">
         <p className="text-[17px] leading-[25px] text-[#A3A3A3]">{INTRO}</p>

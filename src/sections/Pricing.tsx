@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
 const BOOK_URL = '#404'
-const TITLE = 'Clear prices before we start'
+const TITLE = 'Clear prices *before we start*'
 const INTRO = 'Starting prices for our most common projects. Every project gets a fixed quote within 24 hours of a free call.'
 const FEATURED_IMAGE = './images/service-web-design.webp'
 const PLANS = [
@@ -49,7 +49,7 @@ function Desktop() {
         </div>
       </Reveal>
       <Reveal delay={200} style={at(200, 194, 1200)}>
-        <h2 className="text-center text-[96px] font-medium leading-[100px] tracking-[-0.03em]">{TITLE}</h2>
+        <h2 className="text-center text-[96px] font-medium leading-[100px] tracking-[-0.03em]"><Focus text={TITLE} /></h2>
       </Reveal>
       <Reveal delay={300} style={at(520, 318, 560)}>
         <p className="text-center text-[20px] leading-[30px] tracking-[-0.01em] text-[#5C5C5C]">{INTRO}</p>
@@ -81,7 +81,7 @@ function Mobile() {
         <Tag>Pricing</Tag>
       </Reveal>
       <Reveal delay={150} className="mt-[18px]">
-        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]">{TITLE}</h2>
+        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]"><Focus text={TITLE} /></h2>
       </Reveal>
       <Reveal delay={250} className="mt-[14px]">
         <p className="text-[17px] leading-[25px] text-[#5C5C5C]">{INTRO}</p>
@@ -356,5 +356,14 @@ function Button({
     <a href={href} className={className} {...(/^https?:/.test(href) ? { target: '_blank', rel: 'noreferrer' } : {})}>
       {inner}
     </a>
+  )
+}
+
+/** Heading text; the part between *stars* is the focus words, shown in grey. */
+function Focus({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('*').map((part, i) => (i % 2 ? <span key={i} className="text-[#8E8E8B]">{part}</span> : part))}
+    </>
   )
 }

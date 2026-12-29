@@ -22,7 +22,7 @@ export default function MoreProjects({ slug = 'earth-security' }: { slug?: strin
     <Flow id="more-work" className="bg-[#FCFCFA]">
       <div className="border-t border-[#DEDEDA] px-[66px] pb-[150px] pt-[120px] max-md:px-[20px] max-md:py-[64px]">
         <Reveal>
-          <h2 className="text-center text-[72px] font-medium leading-[78px] tracking-[-0.03em] max-md:text-left max-md:text-[40px] max-md:leading-[44px]">More work</h2>
+          <h2 className="text-center text-[72px] font-medium leading-[78px] tracking-[-0.03em] max-md:text-left max-md:text-[40px] max-md:leading-[44px]">More <span className="text-[#8E8E8B]">work</span></h2>
         </Reveal>
         <div className="mt-[64px] grid grid-cols-2 gap-[32px] max-md:mt-[28px] max-md:grid-cols-1 max-md:gap-[40px]">
           {next.map((work) => (

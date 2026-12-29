@@ -9,11 +9,11 @@ const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;
 const NOTE = 'Fixed quote within 24 hours of our call. No hourly billing.'
 type Content = { title: string; items: string[] }
 const SERVICES: Record<string, Content> = {
-  'web-design': { title: 'From research to a launch-ready design', items: ['Discovery workshop & competitor review', 'Sitemap & wireframes', 'Homepage concept, then all pages', 'Mobile-first responsive design', 'Clickable Figma prototype', 'Design system & Webflow build'] },
-  'webflow-development': { title: 'Everything a serious Webflow build needs', items: ['Responsive build on every breakpoint', 'CMS collections & dynamic filtering', 'Forms & integrations', 'GSAP & Webflow interactions', 'Technical SEO & schema', 'Staging QA & recorded handover'] },
-  'figma-to-webflow': { title: 'From Figma file to live site', items: ['Asset audit & optimisation', 'Style guide from your design system', 'Responsive build on every breakpoint', 'CMS collections', 'Interactions & animations', 'Cross-browser QA & launch'] },
-  'webflow-migration': { title: 'A migration that protects your SEO', items: ['SEO benchmark & site audit', 'Content & blog transfer to Webflow CMS', '1:1 301 redirect map', 'On-page SEO clean-up', 'GA4 & Search Console set-up', '30 days of post-launch monitoring'] },
-  'seo-aeo': { title: 'From one-off audit to monthly growth', items: ['Technical SEO audit & fix list', 'Core Web Vitals & speed tuning', 'Keyword & question research', 'On-page SEO for every key page', 'Schema markup (JSON-LD)', 'Local SEO & Google Business Profile', 'Monthly ranking & enquiry report'] },
+  'web-design': { title: 'From research to *a launch-ready design*', items: ['Discovery workshop & competitor review', 'Sitemap & wireframes', 'Homepage concept, then all pages', 'Mobile-first responsive design', 'Clickable Figma prototype', 'Design system & Webflow build'] },
+  'webflow-development': { title: 'Everything a serious *Webflow build needs*', items: ['Responsive build on every breakpoint', 'CMS collections & dynamic filtering', 'Forms & integrations', 'GSAP & Webflow interactions', 'Technical SEO & schema', 'Staging QA & recorded handover'] },
+  'figma-to-webflow': { title: 'From Figma file *to live site*', items: ['Asset audit & optimisation', 'Style guide from your design system', 'Responsive build on every breakpoint', 'CMS collections', 'Interactions & animations', 'Cross-browser QA & launch'] },
+  'webflow-migration': { title: 'A migration that *protects your SEO*', items: ['SEO benchmark & site audit', 'Content & blog transfer to Webflow CMS', '1:1 301 redirect map', 'On-page SEO clean-up', 'GA4 & Search Console set-up', '30 days of post-launch monitoring'] },
+  'seo-aeo': { title: 'From one-off audit *to monthly growth*', items: ['Technical SEO audit & fix list', 'Core Web Vitals & speed tuning', 'Keyword & question research', 'On-page SEO for every key page', 'Schema markup (JSON-LD)', 'Local SEO & Google Business Profile', 'Monthly ranking & enquiry report'] },
 }
 
 export default function ServiceIncluded({ slug = 'web-design' }: { slug?: string }) {
@@ -26,7 +26,7 @@ export default function ServiceIncluded({ slug = 'web-design' }: { slug?: string
             <Tag>What’s included</Tag>
           </Reveal>
           <Reveal delay={150} className="mt-[24px] max-md:mt-[18px]">
-            <h2 className="text-balance text-[60px] font-medium leading-[65px] tracking-[-0.03em] max-md:text-[38px] max-md:leading-[41px]">{service.title}</h2>
+            <h2 className="text-balance text-[60px] font-medium leading-[65px] tracking-[-0.03em] max-md:text-[38px] max-md:leading-[41px]"><Focus text={service.title} /></h2>
           </Reveal>
           <Reveal delay={250} className="mt-[24px] max-md:mt-[14px]">
             <p className="max-w-[340px] text-[19px] leading-[29px] text-[#5C5C5C] max-md:text-[17px]">{NOTE}</p>
@@ -182,5 +182,14 @@ function Flow({ id, className = '', children }: { id?: string; className?: strin
         </div>
       </div>
     </section>
+  )
+}
+
+/** Heading text; the part between *stars* is the focus words, shown in grey. */
+function Focus({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('*').map((part, i) => (i % 2 ? <span key={i} className="text-[#8E8E8B]">{part}</span> : part))}
+    </>
   )
 }

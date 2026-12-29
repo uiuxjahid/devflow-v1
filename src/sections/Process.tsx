@@ -90,7 +90,7 @@ function Mobile() {
         <Tag>How we work</Tag>
       </Reveal>
       <Reveal delay={150} className="mt-[18px]">
-        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]">{TITLE}</h2>
+        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]">From first call to live site <span className="text-[#8E8E8B]">in four steps</span></h2>
       </Reveal>
       <Reveal delay={250} className="mt-[14px]">
         <p className="text-[17px] leading-[25px] text-[#5C5C5C]">{INTRO}</p>

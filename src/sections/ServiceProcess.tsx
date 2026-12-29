@@ -9,11 +9,11 @@ const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;
 const NOTE = 'You get a staging link early and review real pages, not screenshots.'
 type Content = { title: string; steps: string[][] }
 const SERVICES: Record<string, Content> = {
-  'web-design': { title: 'A clear path from idea to launch', steps: [['Discover', 'Goals, customers and competitors in one workshop.', 'Week 1', './images/tableside-g1.webp'], ['Wireframe', 'Page structure and messaging agreed first.', 'Week 1–2', './images/earth-security-g2.webp'], ['Design', 'Visual design with 2 rounds of revisions.', 'Week 2–4', './images/earth-security-g5.webp'], ['Build & launch', 'Webflow build, QA and recorded handover.', 'Week 4–6', './images/earth-security-g1.webp']] },
-  'webflow-development': { title: 'From brief to launch in 2–4 weeks', steps: [['Plan', 'Sitemap, CMS structure and integrations agreed.', 'Days 1–3', './images/actuways-g5.webp'], ['Build', 'Pages, CMS and interactions on a staging link.', 'Week 1–3', './images/actuways-g1.webp'], ['Test', 'Browsers, devices, speed, SEO and forms checked.', 'Final week', './images/e-klaz-g2.webp'], ['Launch', 'Domain, redirects and a recorded handover.', 'Launch day', './images/e-klaz-g1.webp']] },
-  'figma-to-webflow': { title: 'Four clear steps to launch', steps: [['Audit', 'Figma reviewed, assets optimised, questions answered.', 'Day 1–2', './images/realsatisfied-g5.webp'], ['Style guide', 'Type, colours and spacing set up in Webflow.', 'Day 2–3', './images/rosora-g4.webp'], ['Build', 'Responsive pages and CMS on staging.', 'Week 1–2', './images/realsatisfied-g1.webp'], ['QA & launch', 'Testing, speed tuning and handover.', 'Week 2–3', './images/realsatisfied-g2.webp']] },
-  'webflow-migration': { title: 'Our SEO-safe migration framework', steps: [['Benchmark', 'Rankings, URLs and backlinks recorded.', 'Week 1', './images/earth-security-g1.webp'], ['Rebuild', 'New Webflow site on staging, design refresh optional.', 'Week 1–3', './images/rosora-g1.webp'], ['Migrate', 'Content imported, redirects mapped.', 'Week 3', './images/rosora-g5.webp'], ['Launch & monitor', 'Domain switched after approval, rankings watched for 30 days.', 'Week 4+', './images/rosora-g2.webp']] },
-  'seo-aeo': { title: 'Find the gaps, fix them, track results', steps: [['Audit & benchmark', 'Rankings, traffic and Core Web Vitals recorded.', 'Week 1', './images/actuways-g5.webp'], ['Research', 'What customers search on Google and ask AI tools.', 'Week 1', './images/earth-security-g2.webp'], ['Fix & structure', 'Technical fixes, schema, headings and internal links.', 'Week 2–3', './images/actuways-g1.webp'], ['Track & report', 'Search Console and GA4 report with next steps.', 'Monthly', './images/actuways-g2.webp']] },
+  'web-design': { title: 'A clear path *from idea to launch*', steps: [['Discover', 'Goals, customers and competitors in one workshop.', 'Week 1', './images/tableside-g1.webp'], ['Wireframe', 'Page structure and messaging agreed first.', 'Week 1–2', './images/earth-security-g2.webp'], ['Design', 'Visual design with 2 rounds of revisions.', 'Week 2–4', './images/earth-security-g5.webp'], ['Build & launch', 'Webflow build, QA and recorded handover.', 'Week 4–6', './images/earth-security-g1.webp']] },
+  'webflow-development': { title: 'From brief to launch *in 2–4 weeks*', steps: [['Plan', 'Sitemap, CMS structure and integrations agreed.', 'Days 1–3', './images/actuways-g5.webp'], ['Build', 'Pages, CMS and interactions on a staging link.', 'Week 1–3', './images/actuways-g1.webp'], ['Test', 'Browsers, devices, speed, SEO and forms checked.', 'Final week', './images/e-klaz-g2.webp'], ['Launch', 'Domain, redirects and a recorded handover.', 'Launch day', './images/e-klaz-g1.webp']] },
+  'figma-to-webflow': { title: 'Four clear steps *to launch*', steps: [['Audit', 'Figma reviewed, assets optimised, questions answered.', 'Day 1–2', './images/realsatisfied-g5.webp'], ['Style guide', 'Type, colours and spacing set up in Webflow.', 'Day 2–3', './images/rosora-g4.webp'], ['Build', 'Responsive pages and CMS on staging.', 'Week 1–2', './images/realsatisfied-g1.webp'], ['QA & launch', 'Testing, speed tuning and handover.', 'Week 2–3', './images/realsatisfied-g2.webp']] },
+  'webflow-migration': { title: 'Our SEO-safe *migration framework*', steps: [['Benchmark', 'Rankings, URLs and backlinks recorded.', 'Week 1', './images/earth-security-g1.webp'], ['Rebuild', 'New Webflow site on staging, design refresh optional.', 'Week 1–3', './images/rosora-g1.webp'], ['Migrate', 'Content imported, redirects mapped.', 'Week 3', './images/rosora-g5.webp'], ['Launch & monitor', 'Domain switched after approval, rankings watched for 30 days.', 'Week 4+', './images/rosora-g2.webp']] },
+  'seo-aeo': { title: 'Find the gaps, fix them, *track results*', steps: [['Audit & benchmark', 'Rankings, traffic and Core Web Vitals recorded.', 'Week 1', './images/actuways-g5.webp'], ['Research', 'What customers search on Google and ask AI tools.', 'Week 1', './images/earth-security-g2.webp'], ['Fix & structure', 'Technical fixes, schema, headings and internal links.', 'Week 2–3', './images/actuways-g1.webp'], ['Track & report', 'Search Console and GA4 report with next steps.', 'Monthly', './images/actuways-g2.webp']] },
 }
 const CARD_H = 600
 const GAP = 90
@@ -37,7 +37,7 @@ export default function ServiceProcess({ slug = 'web-design' }: { slug?: string 
               <Tag>Process</Tag>
             </Reveal>
             <Reveal delay={150} className="mt-[24px] max-md:mt-[18px]">
-              <h2 className="max-w-[960px] text-balance text-[80px] font-medium leading-[84px] tracking-[-0.03em] max-md:text-[40px] max-md:leading-[43px]">{service.title}</h2>
+              <h2 className="max-w-[960px] text-balance text-[80px] font-medium leading-[84px] tracking-[-0.03em] max-md:text-[40px] max-md:leading-[43px]"><Focus text={service.title} /></h2>
             </Reveal>
           </div>
           <Reveal delay={250} className="w-[352px] max-md:mt-[14px] max-md:w-auto">
@@ -241,5 +241,14 @@ function Flow({ id, className = '', children }: { id?: string; className?: strin
         </div>
       </div>
     </section>
+  )
+}
+
+/** Heading text; the part between *stars* is the focus words, shown in grey. */
+function Focus({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('*').map((part, i) => (i % 2 ? <span key={i} className="text-[#8E8E8B]">{part}</span> : part))}
+    </>
   )
 }

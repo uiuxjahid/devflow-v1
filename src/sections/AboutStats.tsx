@@ -41,7 +41,7 @@ function Desktop() {
         ))}
       </div>
       <Reveal style={at(66, 620, 380)}>
-        <h2 className="text-[48px] font-medium leading-[52px] tracking-[-0.027em]">Industries we know well</h2>
+        <h2 className="text-[48px] font-medium leading-[52px] tracking-[-0.027em]">Industries <span className="text-[#8E8E8B]">we know well</span></h2>
       </Reveal>
       <Reveal delay={150} style={at(533, 622, 1001)}>
         <Industries />
@@ -60,7 +60,7 @@ function Mobile() {
         ))}
       </div>
       <div className="mt-[56px] px-[20px]">
-        <h2 className="mb-[20px] text-[34px] font-medium leading-[38px] tracking-[-0.027em]">Industries we know well</h2>
+        <h2 className="mb-[20px] text-[34px] font-medium leading-[38px] tracking-[-0.027em]">Industries <span className="text-[#8E8E8B]">we know well</span></h2>
         <Industries />
       </div>
     </div>

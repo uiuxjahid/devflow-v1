@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
 const BOOK_URL = '#404'
-const TITLE = 'Questions before you get in touch'
+const TITLE = 'Questions *before you get in touch*'
 const FAQS = [
   { q: 'How much does a Webflow website cost?', a: 'Most projects cost £1,500–£12,000. A 5-page site built from your design starts at £1,500; a custom-designed 10-page site with CMS is usually £3,500–£7,500.' },
   { q: 'How long does it take?', a: 'Most sites launch in 2–4 weeks. Larger CMS builds take 6–8 weeks.' },
@@ -39,10 +39,10 @@ function Desktop() {
         <Tag>FAQ</Tag>
       </Reveal>
       <Reveal delay={200} style={at(66, 196, 540)}>
-        <h2 className="text-[72px] font-medium leading-[76px] tracking-[-0.03em]">{TITLE}</h2>
+        <h2 className="text-[72px] font-medium leading-[76px] tracking-[-0.03em]"><Focus text={TITLE} /></h2>
       </Reveal>
       <Reveal delay={300} style={at(66, 672, 420)}>
-        <p className="mb-[26px] text-[32px] font-medium leading-[38px] tracking-[-0.022em] text-[#5C5C5C]">
+        <p className="mb-[26px] text-[32px] font-medium leading-[38px] tracking-[-0.022em] text-[#8E8E8B]">
           Still have questions? <span className="text-[#0A0A0A]">We can help you</span>
         </p>
         <Button href={BOOK_URL}>Ask on a free call</Button>
@@ -61,10 +61,10 @@ function Mobile() {
         <Tag>FAQ</Tag>
       </Reveal>
       <Reveal delay={150} className="mb-[22px] mt-[18px]">
-        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]">{TITLE}</h2>
+        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]"><Focus text={TITLE} /></h2>
       </Reveal>
       <Accordion items={FAQS} />
-      <p className="mb-[18px] mt-[40px] text-[26px] font-medium leading-[31px] tracking-[-0.022em] text-[#5C5C5C]">
+      <p className="mb-[18px] mt-[40px] text-[26px] font-medium leading-[31px] tracking-[-0.022em] text-[#8E8E8B]">
         Still have questions? <span className="text-[#0A0A0A]">We can help you</span>
       </p>
       <Button href={BOOK_URL}>Ask on a free call</Button>
@@ -317,5 +317,14 @@ function Accordion({ items }: { items: { q: string; a: string }[] }) {
         )
       })}
     </div>
+  )
+}
+
+/** Heading text; the part between *stars* is the focus words, shown in grey. */
+function Focus({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('*').map((part, i) => (i % 2 ? <span key={i} className="text-[#8E8E8B]">{part}</span> : part))}
+    </>
   )
 }

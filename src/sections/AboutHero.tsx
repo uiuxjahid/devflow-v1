@@ -75,8 +75,8 @@ function Title({ className, wrap = false }: { className: string; wrap?: boolean 
   let count = 0
   return (
     <h1 aria-label={TITLE.join(' ')} className={`font-medium ${className}`}>
-      {TITLE.map((line) => (
-        <span key={line} aria-hidden="true" className={wrap ? 'inline' : 'block whitespace-nowrap'}>
+      {TITLE.map((line, row) => (
+        <span key={line} aria-hidden="true" className={`${wrap ? 'inline' : 'block whitespace-nowrap'} ${row === 2 ? 'text-[#A9A9A5]' : ''}`}>
           {line.split(' ').map((word) => (
             <span key={word} className="inline-block whitespace-nowrap">
               {[...word].map((letter, i) => (

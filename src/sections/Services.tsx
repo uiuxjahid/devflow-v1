@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
-const TITLE = 'Everything you need to launch on Webflow'
+const TITLE = 'Everything you need to *launch on Webflow*'
 const INTRO = 'One team for design, build, migration and SEO, so nothing gets lost between suppliers.'
 const SERVICES = [
   { name: 'Web Design', href: '#service-web-design', text: 'Custom website design in Figma, built around how your customers buy.', image: './images/service-web-design.webp', position: '50% 40%' },
@@ -28,7 +28,7 @@ function Desktop() {
         <Tag>Services</Tag>
       </Reveal>
       <Reveal delay={200} style={at(66, 196, 960)}>
-        <h2 className="text-[96px] font-medium leading-[100px] tracking-[-0.03em]">{TITLE}</h2>
+        <h2 className="text-[96px] font-medium leading-[100px] tracking-[-0.03em]"><Focus text={TITLE} /></h2>
       </Reveal>
       <Reveal delay={300} style={at(1120, 336, 414)}>
         <p className="text-[20px] leading-[30px] tracking-[-0.01em] text-[#5C5C5C]">{INTRO}</p>
@@ -101,7 +101,7 @@ function Mobile() {
           <Tag>Services</Tag>
         </Reveal>
         <Reveal delay={150} className="mt-[18px]">
-          <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]">{TITLE}</h2>
+          <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]"><Focus text={TITLE} /></h2>
         </Reveal>
         <Reveal delay={250} className="mt-[14px]">
           <p className="text-[17px] leading-[25px] text-[#5C5C5C]">{INTRO}</p>
@@ -286,5 +286,14 @@ function ArrowIcon({ size = 16 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M4.5 11.5 11.5 4.5M5.6 4.5h5.9v5.9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  )
+}
+
+/** Heading text; the part between *stars* is the focus words, shown in grey. */
+function Focus({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('*').map((part, i) => (i % 2 ? <span key={i} className="text-[#8E8E8B]">{part}</span> : part))}
+    </>
   )
 }

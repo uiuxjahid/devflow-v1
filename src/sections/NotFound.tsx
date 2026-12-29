@@ -20,7 +20,7 @@ export default function NotFound() {
             <span
               key={i}
               aria-hidden="true"
-              className={`inline-block ${i === 1 ? 'text-[#0BB365]' : ''}`}
+              className={`inline-block ${i === 1 ? 'text-[#8E8E8B]' : ''}`}
               style={{ transform: shown ? 'none' : 'translateY(105%)', transition: `transform 1200ms cubic-bezier(0.16,1,0.3,1) ${shown ? i * 110 : 0}ms` }}
             >
               {digit}

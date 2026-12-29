@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
-const TITLE = 'The team behind Devflow'
+const TITLE = 'The team *behind Devflow*'
 const INTRO = 'A founder you talk to directly, and specialists when your project needs one.'
 const PEOPLE = [
   {
@@ -38,7 +38,7 @@ function Desktop() {
   return (
     <Artboard height={1300}>
       <Reveal style={at(434, 130, 1100)}>
-        <h2 className="text-[84px] font-medium leading-[88px] tracking-[-0.03em]">{TITLE}</h2>
+        <h2 className="text-[84px] font-medium leading-[88px] tracking-[-0.03em]"><Focus text={TITLE} /></h2>
       </Reveal>
       <Reveal delay={150} style={at(436, 240, 700)}>
         <p className="text-[20px] leading-[30px] text-[#5C5C5C]">{INTRO}</p>
@@ -64,7 +64,7 @@ function Mobile() {
   return (
     <div className="px-[20px] py-[72px]">
       <Reveal>
-        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]">{TITLE}</h2>
+        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]"><Focus text={TITLE} /></h2>
       </Reveal>
       <Reveal delay={150} className="mt-[14px]">
         <p className="text-[17px] leading-[25px] text-[#5C5C5C]">{INTRO}</p>
@@ -257,5 +257,14 @@ function TextLink({ href, children, className = '' }: { href: string; children: 
     >
       {children}
     </a>
+  )
+}
+
+/** Heading text; the part between *stars* is the focus words, shown in grey. */
+function Focus({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('*').map((part, i) => (i % 2 ? <span key={i} className="text-[#8E8E8B]">{part}</span> : part))}
+    </>
   )
 }

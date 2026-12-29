@@ -1,5 +1,5 @@
 /**
- * Testimonials — a stack of quote cards on a colour panel, with a hand-drawn ribbon behind
+ * Testimonials — a stack of quote cards on a colour panel
  * 100% self-contained. Needs: only React 18 + Tailwind CSS.
  * Fonts load from Google Fonts (no npm package). Images live in public/images.
  */
@@ -13,37 +13,20 @@ const REVIEWS = [
   { quote: 'Their designs are consistently clean, modern, and highly readable: a perfect balance of aesthetics and functionality.', name: 'Simone Cossu', role: 'CEO, Esario', photo: './images/simone.webp', focus: '50% 25%' },
   { quote: 'His dedication, flexibility, and genuine care for the end result have made him an invaluable partner for us.', name: 'Dan Klin', role: 'CEO & Co-Founder, Compound', photo: './images/dan.webp', focus: '50% 12%' },
 ]
-const RIBBON =
-  'M-60 420C40 260 190 60 176-40M-60 700c90-10 230-150 236-60 4 60-110 110-236 190M1660 330C1580 420 1430 640 1452 700c26 70 130-40 208-60M1660 40c-90 80-210 70-214 0-2-40 20-60 40-90'
 
 export default function Testimonials() {
   return <Responsive id="reviews" className="bg-[#F3F3F3]" desktop={<Desktop />} mobile={<Mobile />} />
 }
 
 function Desktop() {
-  const [ref, inView] = useInView<HTMLDivElement>(0.12)
-  const drawn = inView || prefersReducedMotion()
   return (
     <Artboard height={1180}>
-      <div ref={ref} style={at(0, 0, 1600, 1180)}>
-        <svg viewBox="0 0 1600 1180" className="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
-          <path
-            d={RIBBON}
-            stroke="#0BB365"
-            strokeWidth="22"
-            strokeLinecap="round"
-            pathLength={1}
-            strokeDasharray="1 1"
-            style={{ strokeDashoffset: drawn ? 0 : 1, transition: 'stroke-dashoffset 2200ms cubic-bezier(0.5,0,0.2,1)' }}
-          />
-        </svg>
-      </div>
       <Reveal style={at(66, 166)}>
         <Tag>Reviews</Tag>
       </Reveal>
       <Reveal delay={200} style={at(250, 124, 1100)}>
         <h2 className="text-center text-[124px] font-semibold leading-[124px] tracking-[-0.036em]">
-          What clients <span className="text-[#07884B]">say</span>
+          What clients <span className="text-[#8E8E8B]">say</span>
         </h2>
       </Reveal>
       <Reveal style={at(66, 300, 1468, 760)}>
@@ -65,7 +48,7 @@ function Mobile() {
       </Reveal>
       <Reveal delay={150} className="mt-[18px] px-[8px]">
         <h2 className="text-[50px] font-semibold leading-[50px] tracking-[-0.036em]">
-          What clients <span className="text-[#07884B]">say</span>
+          What clients <span className="text-[#8E8E8B]">say</span>
         </h2>
       </Reveal>
       <Reveal className="mt-[28px]">

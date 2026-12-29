@@ -73,7 +73,7 @@ function Desktop() {
       </Reveal>
       <Reveal delay={150} style={at(62, 186, 1476)}>
         <h2 className="text-[150px] font-medium leading-[146px] tracking-[-0.036em]">
-          <span className="text-[#7A7A7A]">Have a project?</span>
+          <span className="text-[#8E8E8B]">Have a project?</span>
           <br />
           Let’s talk.
         </h2>
@@ -123,7 +123,7 @@ function Mobile() {
       </Reveal>
       <Reveal delay={150} className="mt-[18px]">
         <h2 className="text-[56px] font-medium leading-[56px] tracking-[-0.036em]">
-          <span className="text-[#7A7A7A]">Have a project?</span> Let’s talk.
+          <span className="text-[#8E8E8B]">Have a project?</span> Let’s talk.
         </h2>
       </Reveal>
       <p className="mb-[24px] mt-[18px] text-[17px] leading-[25px] text-[#A3A3A3]">{CTA_TEXT}</p>

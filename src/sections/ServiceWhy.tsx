@@ -8,11 +8,11 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
 type Content = { tag: string; title: string; intro: string; cards: string[][] }
 const SERVICES: Record<string, Content> = {
-  'web-design': { tag: 'Why it matters', title: 'A good-looking site isn’t enough', intro: 'Most websites look fine but don’t explain what you do in seconds or give visitors a reason to get in touch.', cards: [['Built around your buyers', 'We map what your customers need to see before they enquire, then design every page around it.'], ['See it before it’s built', 'A clickable Figma prototype you can test on your phone before development starts.'], ['A design system, not just pages', 'Colours, type and components set up so new pages stay on brand.']] },
-  'webflow-development': { tag: 'Why it matters', title: 'Messy builds cost you speed and leads', intro: 'Many Webflow sites end up with tangled classes and slow pages that break when your team edits them.', cards: [['Fast pages', 'Lean code and optimised images for strong Core Web Vitals scores.'], ['A CMS your team can use', 'Collections planned around how you publish, with a recorded walkthrough.'], ['Integrations that work', 'HubSpot, Zapier, Make, Memberstack and Finsweet set up properly.']] },
-  'figma-to-webflow': { tag: 'Why us', title: 'Nothing gets lost between Figma and live', intro: 'Spacing drifts, animations get dropped and the CMS is an afterthought. We build what you approved.', cards: [['Pixel-accurate', 'Type, spacing and layout matched on desktop, tablet and mobile.'], ['Direct communication', 'You talk to the person building your site, not an account manager.'], ['White-label for agencies', 'We build under your brand, under NDA, in your tools.']] },
-  'webflow-migration': { tag: 'Why switch', title: 'Less maintenance, faster pages', intro: 'Stop paying for plugin updates, security fixes and a site your team is scared to touch.', cards: [['No plugin updates', 'No fragile plugins to break your layout or leave security holes.'], ['Faster pages', 'A global CDN and clean code improve speed out of the box.'], ['Rankings protected', 'Every URL mapped with 301 redirects and traffic monitored after launch.']] },
-  'seo-aeo': { tag: 'Why it matters', title: 'A great site nobody finds won’t bring leads', intro: 'More buyers now ask AI tools for recommendations. Your site needs to be the answer they quote.', cards: [['Technical foundations', 'Speed, indexing, sitemaps, canonicals and redirects fixed in Webflow.'], ['Schema & entities', 'JSON-LD for your business, services and FAQs, so search engines understand you.'], ['Answer-ready content', 'Clear questions and answers that AI tools and featured snippets can quote.']] },
+  'web-design': { tag: 'Why it matters', title: 'A good-looking site *isn’t enough*', intro: 'Most websites look fine but don’t explain what you do in seconds or give visitors a reason to get in touch.', cards: [['Built around your buyers', 'We map what your customers need to see before they enquire, then design every page around it.'], ['See it before it’s built', 'A clickable Figma prototype you can test on your phone before development starts.'], ['A design system, not just pages', 'Colours, type and components set up so new pages stay on brand.']] },
+  'webflow-development': { tag: 'Why it matters', title: 'Messy builds *cost you speed and leads*', intro: 'Many Webflow sites end up with tangled classes and slow pages that break when your team edits them.', cards: [['Fast pages', 'Lean code and optimised images for strong Core Web Vitals scores.'], ['A CMS your team can use', 'Collections planned around how you publish, with a recorded walkthrough.'], ['Integrations that work', 'HubSpot, Zapier, Make, Memberstack and Finsweet set up properly.']] },
+  'figma-to-webflow': { tag: 'Why us', title: 'Nothing gets lost *between Figma and live*', intro: 'Spacing drifts, animations get dropped and the CMS is an afterthought. We build what you approved.', cards: [['Pixel-accurate', 'Type, spacing and layout matched on desktop, tablet and mobile.'], ['Direct communication', 'You talk to the person building your site, not an account manager.'], ['White-label for agencies', 'We build under your brand, under NDA, in your tools.']] },
+  'webflow-migration': { tag: 'Why switch', title: 'Less maintenance, *faster pages*', intro: 'Stop paying for plugin updates, security fixes and a site your team is scared to touch.', cards: [['No plugin updates', 'No fragile plugins to break your layout or leave security holes.'], ['Faster pages', 'A global CDN and clean code improve speed out of the box.'], ['Rankings protected', 'Every URL mapped with 301 redirects and traffic monitored after launch.']] },
+  'seo-aeo': { tag: 'Why it matters', title: 'A great site nobody finds *won’t bring leads*', intro: 'More buyers now ask AI tools for recommendations. Your site needs to be the answer they quote.', cards: [['Technical foundations', 'Speed, indexing, sitemaps, canonicals and redirects fixed in Webflow.'], ['Schema & entities', 'JSON-LD for your business, services and FAQs, so search engines understand you.'], ['Answer-ready content', 'Clear questions and answers that AI tools and featured snippets can quote.']] },
 }
 /** Dots switched on in a 5 × 5 grid: resting shape, then the shape on hover. */
 const ICONS = [
@@ -223,15 +223,15 @@ function Flow({ id, className = '', children }: { id?: string; className?: strin
   )
 }
 
-/** Words go from grey to full colour as the text moves up the screen. */
+/** Words fade in to full colour as the text moves up the screen. The part between *stars* ends in grey. */
 function LitText({ text }: { text: string }) {
   const [ref, y, vh] = useSectionScroll<HTMLSpanElement>()
-  const words = text.split(' ')
+  const words = text.split('*').flatMap((part, i) => part.trim().split(/\s+/).filter(Boolean).map((word) => ({ word, grey: i % 2 === 1 })))
   const p = prefersReducedMotion() ? 1 : clamp01((y + vh * 0.9) / (vh * 0.45))
   return (
     <span ref={ref} className="block">
-      {words.map((word, i) => (
-        <span key={i} className="transition-opacity duration-300" style={{ opacity: 0.28 + 0.72 * clamp01(p * (words.length + 3) - i) }}>
+      {words.map(({ word, grey }, i) => (
+        <span key={i} className={`transition-opacity duration-300 ${grey ? 'text-[#8E8E8B]' : ''}`} style={{ opacity: 0.28 + 0.72 * clamp01(p * (words.length + 3) - i) }}>
           {word}{' '}
         </span>
       ))}

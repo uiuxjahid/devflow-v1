@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
-const TITLE = 'Why UK businesses choose Devflow'
+const TITLE = 'Why UK businesses *choose Devflow*'
 const REASONS = [
   { title: 'Fixed price, agreed upfront', text: 'You get a clear quote within 24 hours of our call. No hourly billing, no surprise invoices.' },
   { title: 'Live in 2–4 weeks', text: 'Most sites launch in 2–4 weeks. Larger CMS builds take 6–8. You get dates you can plan around.' },
@@ -25,8 +25,8 @@ function Desktop() {
       <Reveal style={at(66, 140)}>
         <Tag>Why us</Tag>
       </Reveal>
-      <Reveal delay={200} style={at(66, 196, 980)}>
-        <h2 className="text-[80px] font-medium leading-[84px] tracking-[-0.03em]">{TITLE}</h2>
+      <Reveal delay={200} style={at(66, 196, 800)}>
+        <h2 className="text-[80px] font-medium leading-[84px] tracking-[-0.03em]"><Focus text={TITLE} /></h2>
       </Reveal>
       {REASONS.map((reason, i) => (
         <Reveal key={reason.title} delay={i * 100} style={at(66 + i * 372, 440, 352, 280)}>
@@ -45,7 +45,7 @@ function Mobile() {
         <Tag>Why us</Tag>
       </Reveal>
       <Reveal delay={150} className="mt-[18px]">
-        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]">{TITLE}</h2>
+        <h2 className="text-[42px] font-medium leading-[45px] tracking-[-0.027em]"><Focus text={TITLE} /></h2>
       </Reveal>
       <div className="mt-[30px] flex flex-col gap-[12px]">
         {REASONS.map((reason, i) => (
@@ -214,5 +214,14 @@ function Tag({ children, dark = false }: { children: ReactNode; dark?: boolean }
       <span className="h-[7px] w-[7px] rounded-full bg-[#0BB365]" />
       {children}
     </span>
+  )
+}
+
+/** Heading text; the part between *stars* is the focus words, shown in grey. */
+function Focus({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('*').map((part, i) => (i % 2 ? <span key={i} className="text-[#8E8E8B]">{part}</span> : part))}
+    </>
   )
 }
