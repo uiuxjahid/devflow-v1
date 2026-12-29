@@ -393,6 +393,92 @@ function Focus({ text }: { text: string }) {
   )
 }
 
+const ARROW = { size: 84, far: 104, near: 58 }
+/** Round arrow button that trails the pointer: it keeps its distance while the pointer moves and comes close when it stops. */
+function CursorArrow({ active }: { active: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const node = ref.current
+    const box = node?.parentElement
+    if (!active || !node || !box) return
+    const { offsetWidth: w, offsetHeight: h } = box
+    const edge = ARROW.size / 2 + 10
+    const mouse = { x: w / 2, y: h / 2, seen: false }
+    const spot = { x: w / 2, y: h / 2 }
+    const side = { x: 0.707, y: 0.707 } // where the button sits, seen from the pointer
+    const aim = { ...side }
+    let gap = 0
+    let movedAt = 0
+    let last = performance.now()
+    let frame = 0
+    const place = () => {
+      node.style.left = `${spot.x}px`
+      node.style.top = `${spot.y}px`
+    }
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return
+      // The card can be scaled, so screen pixels are turned into the card's own pixels.
+      const rect = box.getBoundingClientRect()
+      const x = ((event.clientX - rect.left) * w) / rect.width
+      const y = ((event.clientY - rect.top) * h) / rect.height
+      const length = Math.hypot(x - mouse.x, y - mouse.y)
+      if (mouse.seen && length > 1.5) {
+        // Always behind the movement.
+        aim.x = (mouse.x - x) / length
+        aim.y = (mouse.y - y) / length
+      }
+      mouse.x = x
+      mouse.y = y
+      movedAt = performance.now()
+      if (!mouse.seen) {
+        mouse.seen = true
+        gap = ARROW.near
+        spot.x = Math.min(w - edge, Math.max(edge, mouse.x))
+        spot.y = Math.min(h - edge, Math.max(edge, mouse.y))
+      }
+    }
+    const tick = (now: number) => {
+      const dt = Math.min(48, now - last) / 1000
+      last = now
+      if (mouse.seen) {
+        const moving = now - movedAt < 110
+        gap += ((moving ? ARROW.far : ARROW.near) - gap) * (1 - Math.exp(-dt * (moving ? 9 : 5)))
+        const turn = 1 - Math.exp(-dt * 8)
+        side.x += (aim.x - side.x) * turn
+        side.y += (aim.y - side.y) * turn
+        const length = Math.hypot(side.x, side.y) || 1
+        const dx = (side.x / length) * gap
+        const dy = (side.y / length) * gap
+        // Near an edge it changes side, so it never covers the pointer.
+        const x = mouse.x + (mouse.x + dx > w - edge || mouse.x + dx < edge ? -dx : dx)
+        const y = mouse.y + (mouse.y + dy > h - edge || mouse.y + dy < edge ? -dy : dy)
+        const pull = prefersReducedMotion() ? 1 : 1 - Math.exp(-dt * 11)
+        spot.x += (Math.min(w - edge, Math.max(edge, x)) - spot.x) * pull
+        spot.y += (Math.min(h - edge, Math.max(edge, y)) - spot.y) * pull
+      }
+      place()
+      frame = requestAnimationFrame(tick)
+    }
+    place()
+    window.addEventListener('pointermove', onMove)
+    frame = requestAnimationFrame(tick)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      cancelAnimationFrame(frame)
+    }
+  }, [active])
+  return (
+    <span ref={ref} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-10">
+      <span
+        className="grid place-items-center rounded-full bg-[#FCFCFA] text-[#0A0A0A] shadow-[0_16px_40px_-12px_rgba(10,10,10,0.55)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{ width: ARROW.size, height: ARROW.size, margin: -ARROW.size / 2, transform: active ? 'none' : 'scale(0.2)', opacity: active ? 1 : 0 }}
+      >
+        <ArrowIcon size={34} />
+      </span>
+    </span>
+  )
+}
+
 type Work = { slug: string; name: string; note: string; time: string }
 /** Project card for the detail pages, with the same liquid hover as the home page. */
 function WorkCard({ work, dark = false }: { work: Work; dark?: boolean }) {
@@ -408,6 +494,8 @@ function WorkCard({ work, dark = false }: { work: Work; dark?: boolean }) {
     >
       <Curtain className="h-[480px] max-md:h-[250px]">
         <LiquidImage from={`./images/${work.slug}.webp`} to={`./images/${work.slug}-2.webp`} alt={`${work.name} website by Devflow`} active={active} />
+        <span className="absolute inset-0 bg-[#0A0A0A] transition-opacity duration-700" style={{ opacity: active ? 0.2 : 0 }} />
+        <CursorArrow active={active} />
       </Curtain>
       <div className="mt-[20px] flex items-baseline justify-between gap-[16px]">
         <h3 className="text-[32px] font-medium leading-[38px] tracking-[-0.022em] max-md:text-[25px] max-md:leading-[30px]">{work.name}</h3>
