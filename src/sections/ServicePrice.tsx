@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
-const BOOK_URL = 'https://www.devflow.co.uk/book-now'
+const BOOK_URL = '#404'
 const REVIEWS = {
   simon: { quote: 'Responsive, professional, and delivered a high-quality, easy-to-maintain website.', name: 'Simon Cottee', role: 'Director of Operations, Earth Security' },
   bonny: { quote: 'Professional, creative, and transformed my vision into a stunning, high-performing website.', name: 'Bonny John', role: 'Creative Consultant, Horizon Collective' },

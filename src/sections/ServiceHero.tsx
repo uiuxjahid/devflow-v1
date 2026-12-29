@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
-const BOOK_URL = 'https://www.devflow.co.uk/book-now'
+const BOOK_URL = '#404'
 type Content = { name: string; title: string[]; intro: string; facts: string[][]; image: string; position: string }
 const SERVICES: Record<string, Content> = {
   'web-design': { name: 'Web Design', title: ['Website design that wins', 'UK businesses more enquiries'], intro: 'Custom website design in Figma, built around how your customers decide to buy. You approve a clickable prototype before anything is built in Webflow.', facts: [['Timeline', '3–6 weeks'], ['Design + build', 'from £3,500'], ['Tools', 'Figma · Webflow'], ['Rating', 'Upwork Top Rated']], image: './images/service-web-design.webp', position: '50% 40%' },

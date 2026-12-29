@@ -21,6 +21,7 @@ The site opens at http://localhost:5173. On a Mac you can double-click `start.co
 
 - Home: `/`
 - About: `/#about`
+- 404: `/#404`. Pages that are not built yet (booking, blog, contact, legal) link here; in each section file, change `#404` to the new address once the page exists.
 - Services: `/#service-web-design`, `/#service-webflow-development`, `/#service-figma-to-webflow`, `/#service-webflow-migration`, `/#service-seo-aeo`
 - Projects: `/#project-earth-security`, `/#project-rosora`, `/#project-actuways`, `/#project-tableside`, `/#project-e-klaz`, `/#project-realsatisfied`
 

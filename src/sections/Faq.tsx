@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
-const BOOK_URL = 'https://www.devflow.co.uk/book-now'
+const BOOK_URL = '#404'
 const TITLE = 'Questions before you get in touch'
 const FAQS = [
   { q: 'How much does a Webflow website cost?', a: 'Most projects cost £1,500–£12,000. A 5-page site built from your design starts at £1,500; a custom-designed 10-page site with CMS is usually £3,500–£7,500.' },

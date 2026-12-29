@@ -9,13 +9,13 @@ const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;
 /** The bar hides while the visitor scrolls towards the top. Change to 'down' to hide it on the way down instead. */
 const HIDE_WHILE_SCROLLING: 'up' | 'down' = 'up'
 
-const BOOK_URL = 'https://www.devflow.co.uk/book-now'
+const BOOK_URL = '#404'
 const LINKS = [
   { label: 'Projects', href: '#projects' },
   { label: 'Services', href: '#services' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'About', href: '#about' },
-  { label: 'Blog', href: 'https://www.devflow.co.uk/blog' },
+  { label: 'Blog', href: '#404' },
 ]
 
 export default function Navbar() {
@@ -125,7 +125,7 @@ function MenuPill({ open, setOpen, mobile = false }: { open: boolean; setOpen: (
           </li>
         ))}
         <li>
-          <a href={BOOK_URL} target="_blank" rel="noreferrer" className="mt-[14px] grid h-[44px] place-items-center rounded-full bg-[#0BB365] text-[15px] font-semibold text-[#0A0A0A]">
+          <a href={BOOK_URL} onClick={() => setOpen(false)} className="mt-[14px] grid h-[44px] place-items-center rounded-full bg-[#0BB365] text-[15px] font-semibold text-[#0A0A0A]">
             Book a free call
           </a>
         </li>

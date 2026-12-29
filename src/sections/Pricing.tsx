@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
-const BOOK_URL = 'https://www.devflow.co.uk/book-now'
+const BOOK_URL = '#404'
 const TITLE = 'Clear prices before we start'
 const INTRO = 'Starting prices for our most common projects. Every project gets a fixed quote within 24 hours of a free call.'
 const FEATURED_IMAGE = './images/service-web-design.webp'

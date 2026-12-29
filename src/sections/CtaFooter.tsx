@@ -6,9 +6,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
-const BOOK_URL = 'https://www.devflow.co.uk/book-now'
+const BOOK_URL = '#404'
 const WHATSAPP_URL = 'https://wa.me/447731705315'
-const SITE = 'https://www.devflow.co.uk'
 const CTA_TEXT = 'Book a free 30-minute call with Syed. You’ll get a fixed price and timeline within 24 hours, with no obligation.'
 const COLUMNS = [
   {
@@ -27,8 +26,8 @@ const COLUMNS = [
       { label: 'Projects', href: '#projects' },
       { label: 'Pricing', href: '#pricing' },
       { label: 'About', href: '#about' },
-      { label: 'Blog', href: `${SITE}/blog` },
-      { label: 'Contact', href: `${SITE}/contact` },
+      { label: 'Blog', href: '#404' },
+      { label: 'Contact', href: '#404' },
     ],
   },
   {
@@ -49,10 +48,10 @@ const SOCIALS = [
   { name: 'Dribbble', href: 'https://dribbble.com/devflow-agency', path: 'M12 4.500a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15zM5 10.500c5 .2 9-1 11.500-4M9 5.200c3 3.500 5 8 5.800 13.500M7 17.500c2-4.500 6.500-6.500 12.400-5' },
 ]
 const LEGAL = [
-  { label: 'Terms', href: `${SITE}/legal/terms-and-conditions` },
-  { label: 'Privacy', href: `${SITE}/legal/privacy-policy` },
-  { label: 'Cookies', href: `${SITE}/legal/cookie-policy` },
-  { label: 'Accessibility', href: `${SITE}/legal/accessibility-statements` },
+  { label: 'Terms', href: '#404' },
+  { label: 'Privacy', href: '#404' },
+  { label: 'Cookies', href: '#404' },
+  { label: 'Accessibility', href: '#404' },
 ]
 const COMPANY = `© ${new Date().getFullYear()} Devflow Ltd · Company No. 16455327 · Registered in England & Wales`
 

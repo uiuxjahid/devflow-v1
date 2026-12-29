@@ -26,7 +26,7 @@ const PEOPLE = [
     bio: 'Istiaque writes many of Devflow’s guides, covering Webflow SEO, choosing a platform and hiring the right agency.',
     photo: './images/istiaque.webp',
     focus: '50% 30%',
-    links: [{ label: 'Read the guides', href: 'https://www.devflow.co.uk/blog' }],
+    links: [{ label: 'Read the guides', href: '#404' }],
   },
 ]
 

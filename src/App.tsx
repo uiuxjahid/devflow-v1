@@ -27,9 +27,11 @@ import ServiceWork from './sections/ServiceWork'
 import ServicePrice from './sections/ServicePrice'
 import ServiceFaq from './sections/ServiceFaq'
 import ServiceRelated from './sections/ServiceRelated'
+import NotFound from './sections/NotFound'
 
 const TITLES: Record<string, string> = {
   home: 'Webflow Agency UK | Certified Webflow Partner | Devflow',
+  '404': 'Page not found | Devflow',
   about: 'About Devflow | Webflow Agency in Birmingham',
   'service-web-design': 'Website Design Birmingham & UK | Webflow Design | Devflow',
   'service-webflow-development': 'Webflow Development Agency UK | Fast Builds | Devflow',
@@ -46,7 +48,7 @@ const TITLES: Record<string, string> = {
 
 /**
  * Pages without a router package. The part after # picks the page:
- * "#about", "#service-web-design", "#project-rosora"… Anything else is Home, and "#pricing" and so on scroll to a section.
+ * "#about", "#404", "#service-web-design", "#project-rosora"… Anything else is Home, and "#pricing" and so on scroll to a section.
  */
 const pageOf = (hash: string) => (hash.slice(1) !== 'home' && TITLES[hash.slice(1)] ? hash.slice(1) : 'home')
 
@@ -63,7 +65,10 @@ export default function App() {
       positions.current[window.location.hash] = window.scrollY
     }
     const onClick = (event: MouseEvent) => {
-      if (!(event.target instanceof Element) || !event.target.closest('a[href^="#"]')) return
+      const link = event.target instanceof Element && event.target.closest('a[href^="#"]')
+      if (!link) return
+      // A link to the page that is already open goes back to its top.
+      if (link.getAttribute('href') === window.location.hash && pageOf(window.location.hash) !== 'home') window.scrollTo({ top: 0, behavior: 'smooth' })
       onScroll()
       clicked.current = true
     }
@@ -98,7 +103,9 @@ export default function App() {
     <div className="overflow-x-clip">
       <Navbar />
       <main key={page}>
-        {page === 'about' ? (
+        {page === '404' ? (
+          <NotFound />
+        ) : page === 'about' ? (
           <>
             <AboutHero />
             <AboutStudio />

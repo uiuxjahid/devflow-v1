@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap'
-const BOOK_URL = 'https://www.devflow.co.uk/book-now'
+const BOOK_URL = '#404'
 const HEADLINE = 'Webflow websites that turn visitors into enquiries'
 const INTRO =
   'We design and build fast, easy-to-edit Webflow websites for UK service businesses and startups. Fixed price, live in 2–4 weeks, and you work directly with the founder.'
